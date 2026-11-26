@@ -1,4 +1,4 @@
-"""Prompt di sistema dell'agente."""
+"""Prompt per i modelli linguistici."""
 
 from ..flights.db import oggi_e_adesso
 from ..flights.service import GIORNI_SETTIMANA
@@ -49,6 +49,30 @@ Se chiede di riformulare o riassumere, usa solo quanto già detto nella conversa
 Non aggiungere informazioni di viaggio nuove (orari, prezzi, regole): per quelle serve una ricerca.
 Non fornire informazioni su viaggio, meteo o voli: per quelle serve una ricerca.
 """
+
+ROUTER_PROMPT = """Sei un classificatore per l'assistente di un'agenzia di viaggio.
+Devi decidere se l'ULTIMO messaggio dell'utente richiede di consultare uno strumento
+(knowledge base su destinazioni, attrazioni, orari, trasporti, itinerari, policy, rimborsi,
+voli, bagagli, diritti dei passeggeri; oppure meteo di una città).
+
+Rispondi con UNA sola parola: STRUMENTI oppure DIRETTA.
+
+STRUMENTI = il messaggio chiede o continua a parlare di un'informazione di viaggio, anche in
+forma breve, una volere o desiderio di informazioni di viaggio o una richiesta di aiuto per pianificare un viaggio, controllare il meteo o cercare voli.
+DIRETTA = il messaggio NON contiene nessuna richiesta di informazioni ma contiene: saluti, ringraziamenti,
+congedi, commenti, domande sull'assistente, richieste di riformulare o riassumere.
+
+Esempi:
+"ciao" -> DIRETTA
+"buongiorno, come stai?" -> DIRETTA
+"grazie mille!" -> DIRETTA
+"cosa sai fare?" -> DIRETTA
+"puoi riassumere quello che mi hai detto?" -> DIRETTA
+"cosa vedere a Roma?" -> STRUMENTI
+"e a Lisbona?" -> STRUMENTI
+"che tempo fa domani a Parigi?" -> STRUMENTI
+"3 giorni, in due" -> STRUMENTI
+"posso cancellare la prenotazione?" -> STRUMENTI"""
 
 
 def get_system_prompt() -> str:

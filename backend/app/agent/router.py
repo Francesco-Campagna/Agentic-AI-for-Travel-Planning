@@ -8,32 +8,9 @@ si assume che servano gli strumenti.
 import logging
 
 from langchain_core.messages import AIMessage, HumanMessage
+from .prompts import ROUTER_PROMPT
 
 logger = logging.getLogger("travel-agent")
-
-ROUTER_PROMPT = """Sei un classificatore per l'assistente di un'agenzia di viaggio.
-Devi decidere se l'ULTIMO messaggio dell'utente richiede di consultare uno strumento
-(knowledge base su destinazioni, attrazioni, orari, trasporti, itinerari, policy, rimborsi,
-voli, bagagli, diritti dei passeggeri; oppure meteo di una città).
-
-Rispondi con UNA sola parola: STRUMENTI oppure DIRETTA.
-
-STRUMENTI = il messaggio chiede o continua a parlare di un'informazione di viaggio, anche in
-forma breve, una volere o desiderio di informazioni di viaggio o una richiesta di aiuto per pianificare un viaggio, controllare il meteo o cercare voli.
-DIRETTA = il messaggio NON contiene nessuna richiesta di informazioni ma contiene: saluti, ringraziamenti,
-congedi, commenti, domande sull'assistente, richieste di riformulare o riassumere.
-
-Esempi:
-"ciao" -> DIRETTA
-"buongiorno, come stai?" -> DIRETTA
-"grazie mille!" -> DIRETTA
-"cosa sai fare?" -> DIRETTA
-"puoi riassumere quello che mi hai detto?" -> DIRETTA
-"cosa vedere a Roma?" -> STRUMENTI
-"e a Lisbona?" -> STRUMENTI
-"che tempo fa domani a Parigi?" -> STRUMENTI
-"3 giorni, in due" -> STRUMENTI
-"posso cancellare la prenotazione?" -> STRUMENTI"""
 
 
 def _transcript(messages: list, last_n: int = 4, max_chars: int = 300) -> str:
