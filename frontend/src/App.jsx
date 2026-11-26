@@ -13,17 +13,25 @@ const SUGGESTIONS = [
   "Cosa prevede la vostra policy di cancellazione?",
 ];
 
+function generateSessionId() {
+  if (window.isSecureContext && crypto?.randomUUID) {
+    return crypto.randomUUID();
+  }
+
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+} 
+
 // Un id per scheda del browser: il backend lo usa per la memoria della conversazione.
 function getSessionId() {
   try {
     let id = sessionStorage.getItem("tpa_session");
     if (!id) {
-      id = crypto.randomUUID();
+      id = generateSessionId();
       sessionStorage.setItem("tpa_session", id);
     }
     return id;
   } catch {
-    return crypto.randomUUID();
+    return generateSessionId();
   }
 }
 const SESSION_ID = getSessionId();
