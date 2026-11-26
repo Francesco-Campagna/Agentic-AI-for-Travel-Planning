@@ -41,7 +41,7 @@ Esempi di domande:
 - [Docker](https://docs.docker.com/get-docker/)
 - Connessione a internet (al primo avvio per scaricare immagini e modelli; poi solo per il meteo)
 - Alcuni GB di spazio libero per immagini Docker e modelli
-- **GPU NVIDIA + [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)** (configurazione di default, vedi sotto se non l'hai)
+- **GPU NVIDIA + [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)** (configurazione di default ma è possibile rimuoverla se non presente una gpu nvidia)
 
 ### Avvio
 
