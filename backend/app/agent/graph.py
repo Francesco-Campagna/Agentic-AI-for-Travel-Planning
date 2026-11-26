@@ -8,7 +8,7 @@ Memoria della conversazione in RAM tramite MemorySaver
 Grafo:
   START -> router ->  DIRETTA ->  smalltalk -> END
                    |   
-                -> STRUMENTI -> agent -> tools -> agent -> ...   (si ripete finché serve)
+                   -> STRUMENTI -> agent -> tools -> agent -> ...   (si ripete finché serve)
                                    |                                         |
                                    |                                         v
                                    -> no tools ->         ->         (risposta finale) 
@@ -28,7 +28,7 @@ from ..config import settings
 from .state import AgentState
 from .tools import cerca_conoscenza, meteo_citta, cerca_voli
 
-from .prompts import SMALLTALK_PROMPT, SYSTEM_PROMPT, get_system_prompt
+from .prompts import SMALLTALK_PROMPT, get_system_prompt
 from .router import needs_search
 
 from typing import Literal
